@@ -1,7 +1,7 @@
 import { Container } from '@/components/ui/container';
 import { AnimatedSection, FadeIn } from '@/components/ui/animated-section';
 import { Button } from '@/components/ui/button';
-import { Phone, Mail, Users, Globe, Award, Heart } from 'lucide-react';
+import { Phone, Globe, Award, Heart } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 

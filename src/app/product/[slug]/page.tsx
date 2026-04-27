@@ -24,20 +24,20 @@ export default function ProductDetailPage() {
   const [liked, setLiked] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
 
-  useEffect(() => {
-    fetchProduct();
-  }, [params.slug]);
-
   async function fetchProduct() {
     setLoading(true);
     try {
-      const res = await fetch('/api/products');
-      const products = await res.json();
-      const found = products.find((p: Product) => p.slug === params.slug);
+      const [productRes, allProductsRes] = await Promise.all([
+        fetch(`/api/products/${params.slug}`),
+        fetch('/api/products')
+      ]);
+      
+      const found = await productRes.json();
       setProduct(found || null);
       
       if (found) {
-        const related = products
+        const allProducts = await allProductsRes.json();
+        const related = allProducts
           .filter((p: Product) => p.category_id === found.category_id && p.id !== found.id)
           .slice(0, 4);
         setRelatedProducts(related);
@@ -48,8 +48,12 @@ export default function ProductDetailPage() {
     setLoading(false);
   }
 
-  const discount = product?.sale_price
-    ? Math.round(((product.price - product.sale_price!) / product.price) * 100)
+  useEffect(() => {
+    fetchProduct();
+  }, [params.slug]);
+
+  const discount = product?.sale_price && product.price > 0
+    ? Math.round(((product.price - product.sale_price) / product.price) * 100)
     : 0;
 
   if (loading) {
@@ -254,7 +258,7 @@ export default function ProductDetailPage() {
             <AnimatedSection>
               <h2 className="text-2xl font-bold text-gray-900 mb-8">Related Products</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {relatedProducts.map((p, i) => (
+                {relatedProducts.map((p) => (
                   <Link key={p.id} href={`/product/${p.slug}`}>
                     <motion.div
                       initial={{ y: 0 }}

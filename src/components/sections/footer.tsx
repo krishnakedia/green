@@ -81,13 +81,18 @@ export function Footer() {
             <div>
               <h4 className="font-semibold text-lg mb-6">Products</h4>
               <ul className="space-y-3">
-                {['Whole Spices', 'Millets', 'Natural Sweeteners', 'Herbs & Leaves', 'Seeds'].map((link) => (
-                  <li key={link}>
+                {[
+                  { label: 'Spices', slug: 'spices' },
+                  { label: 'Millets', slug: 'millets' },
+                  { label: 'Natural Sweeteners', slug: 'natural-sweeteners' },
+                  { label: 'Herbs', slug: 'herbs' },
+                ].map((item) => (
+                  <li key={item.slug}>
                     <Link
-                      href={`/products?category=${link.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                      href={`/products?category=${item.slug}`}
                       className="text-gray-400 hover:text-emerald-400 transition-colors"
                     >
-                      {link}
+                      {item.label}
                     </Link>
                   </li>
                 ))}

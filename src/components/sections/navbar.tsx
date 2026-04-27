@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ShoppingCart, Search, User, Phone } from 'lucide-react';
+import { Menu, X, ShoppingCart, Search, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Container } from '@/components/ui/container';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,6 @@ const navLinks = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isCartOpen, setIsCartOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -92,7 +91,6 @@ export function Navbar() {
                 'p-2 rounded-xl transition-colors relative',
                 isScrolled ? 'hover:bg-gray-100' : 'hover:bg-white/10'
               )}
-              onClick={() => setIsCartOpen(true)}
             >
               <ShoppingCart className={cn('h-5 w-5', isScrolled ? 'text-gray-700' : 'text-white')} />
               <span className="absolute -top-1 -right-1 h-5 w-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">

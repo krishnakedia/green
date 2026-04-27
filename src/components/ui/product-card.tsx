@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingCart, Heart, Eye } from 'lucide-react';
+import { ShoppingCart, Heart } from 'lucide-react';
 import { useState } from 'react';
 
 interface ProductCardProps {
@@ -18,7 +18,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [liked, setLiked] = useState(false);
 
-  const discount = product.sale_price
+  const discount = product.sale_price && product.price > 0
     ? Math.round(((product.price - product.sale_price) / product.price) * 100)
     : 0;
 

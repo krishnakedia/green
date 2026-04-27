@@ -17,10 +17,6 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
 
-  useEffect(() => {
-    fetchData();
-  }, [selectedCategory]);
-
   async function fetchData() {
     setLoading(true);
     try {
@@ -37,6 +33,10 @@ export default function ProductsPage() {
     }
     setLoading(false);
   }
+
+  useEffect(() => {
+    fetchData();
+  }, [selectedCategory]);
 
   const filteredProducts = products.filter(p =>
     p.name.toLowerCase().includes(search.toLowerCase()) ||

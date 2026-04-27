@@ -109,6 +109,21 @@ if ($conn->query($settings_sql) === TRUE) {
     echo "Settings table created\n";
 }
 
+$contact_sql = "CREATE TABLE IF NOT EXISTS contact_submissions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(50),
+    subject VARCHAR(255) NOT NULL,
+    message TEXT NOT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)";
+
+if ($conn->query($contact_sql) === TRUE) {
+    echo "Contact submissions table created\n";
+}
+
 echo "\n--- Seeding Data ---\n";
 
 // Seed Categories
